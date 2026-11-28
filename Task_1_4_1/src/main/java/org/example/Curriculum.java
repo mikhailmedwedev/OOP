@@ -3,13 +3,24 @@ package org.example;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Учебный план, содержащий запланированные аттестации.
+ */
 public class Curriculum {
     private final List<PlannedAssessment> assessments;
 
+    /**
+     * Создаёт пустой учебный план.
+     */
     public Curriculum() {
         this.assessments = new ArrayList<>();
     }
 
+    /**
+     * Добавляет аттестацию в учебный план.
+     *
+     * @param assessment добавляемая аттестация
+     */
     public void addAssessment(PlannedAssessment assessment) {
         if (assessment == null) {
             throw new IllegalArgumentException("Аттестация не может быть null");
@@ -31,6 +42,11 @@ public class Curriculum {
         assessments.add(assessment);
     }
 
+    /**
+     * Возвращает список аттестаций учебного плана.
+     *
+     * @return неизменяемый список аттестаций
+     */
     public List<PlannedAssessment> getAssessments() {
         return List.copyOf(assessments);
     }

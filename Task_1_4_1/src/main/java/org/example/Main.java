@@ -4,6 +4,11 @@ package org.example;
  * Демонстрирует пример работы зачётной книжки.
  */
 public class Main {
+    /**
+     * Создаёт учебный план и зачётную книжку, добавляет оценки и выводит результаты.
+     *
+     * @param args аргументы командной строки
+     */
     public static void main(String[] args) {
         Curriculum curriculum = new Curriculum();
 

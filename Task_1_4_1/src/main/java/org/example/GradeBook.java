@@ -3,12 +3,22 @@ package org.example;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Зачётная книжка студента с оценками и учебным планом.
+ */
 public class GradeBook {
     private final List<Grade> grades;
     private final EducationType educationType;
     private final int currentSemester;
     private final Curriculum curriculum;
 
+    /**
+     * Создаёт зачётную книжку для указанной формы обучения и семестра.
+     *
+     * @param educationType форма обучения
+     * @param currentSemester текущий семестр
+     * @param curriculum учебный план студента
+     */
     public GradeBook(EducationType educationType, int currentSemester, Curriculum curriculum) {
         if (educationType == null) {
             throw new IllegalArgumentException("Форма обучения не может быть null");
@@ -26,6 +36,11 @@ public class GradeBook {
         this.grades = new ArrayList<>();
     }
 
+    /**
+     * Добавляет оценку после проверки её соответствия учебному плану.
+     *
+     * @param grade добавляемая оценка
+     */
     public void addGrade(Grade grade) {
         if (grade == null) {
             throw new IllegalArgumentException("Оценка не может быть null");
@@ -46,6 +61,11 @@ public class GradeBook {
         grades.add(grade);
     }
 
+    /**
+     * Вычисляет средний балл по всем числовым оценкам.
+     *
+     * @return средний балл или 0.0, если числовых оценок нет
+     */
     public double getAverageGrade() {
         double gradesSum = 0.0;
         int gradesCount = 0;
@@ -64,10 +84,20 @@ public class GradeBook {
         return gradesSum / gradesCount;
     }
 
+    /**
+     * Возвращает все добавленные оценки.
+     *
+     * @return неизменяемый список оценок
+     */
     public List<Grade> getGrades() {
         return List.copyOf(grades);
     }
 
+    /**
+     * Проверяет возможность перевода студента с платного обучения на бюджет.
+     *
+     * @return true, если выполнены условия перевода, иначе false
+     */
     public boolean canTransferToBudget() {
         if (educationType == EducationType.BUDGET || currentSemester < 3) {
             return false;
@@ -104,6 +134,12 @@ public class GradeBook {
         return hasExamsInPreviousSemester && hasExamsInSecondPreviousSemester;
     }
 
+    /**
+     * Проверяет, есть ли соответствующая оценке аттестация в учебном плане.
+     *
+     * @param grade проверяемая оценка
+     * @return true, если аттестация найдена, иначе false
+     */
     private boolean isAssessmentPlanned(Grade grade) {
         for (PlannedAssessment assessment : curriculum.getAssessments()) {
             if (assessment.getSubjectName().equals(grade.getSubjectName())
@@ -116,6 +152,12 @@ public class GradeBook {
         return false;
     }
 
+    /**
+     * Проверяет, добавлялась ли уже оценка за эту аттестацию.
+     *
+     * @param grade проверяемая оценка
+     * @return true, если такая оценка уже есть, иначе false
+     */
     private boolean hasGradeForAssessment(Grade grade) {
         for (Grade existing : grades) {
             if (existing.getSubjectName().equals(grade.getSubjectName())
@@ -128,6 +170,12 @@ public class GradeBook {
         return false;
     }
 
+    /**
+     * Находит оценку за указанную аттестацию.
+     *
+     * @param assessment искомая аттестация
+     * @return найденная оценка или null, если оценка ещё не добавлена
+     */
     private Grade findGrade(PlannedAssessment assessment) {
         for (Grade grade : grades) {
             if (grade.getSubjectName().equals(assessment.getSubjectName())
@@ -140,6 +188,12 @@ public class GradeBook {
         return null;
     }
 
+    /**
+     * Проверяет, учитывается ли аттестация при расчёте красного диплома.
+     *
+     * @param assessment проверяемая аттестация
+     * @return true для экзамена, дифференцированного зачёта или практики
+     */
     private boolean isDiplomaAssessment(PlannedAssessment assessment) {
         ControlType assessmentControlType = assessment.getControlType();
 
@@ -148,6 +202,12 @@ public class GradeBook {
                 || assessmentControlType == ControlType.PRACTICE;
     }
 
+    /**
+     * Проверяет, является ли аттестация последней по предмету для расчёта диплома.
+     *
+     * @param assessment проверяемая аттестация
+     * @return true, если более поздней учитываемой аттестации по предмету нет
+     */
     private boolean isLastDiplomaAssessment(PlannedAssessment assessment) {
         for (PlannedAssessment other : curriculum.getAssessments()) {
             if (other.getSubjectName().equals(assessment.getSubjectName())
@@ -160,6 +220,11 @@ public class GradeBook {
         return true;
     }
 
+    /**
+     * Проверяет, может ли студент получить за ВКР оценку «отлично».
+     *
+     * @return true, если ВКР ещё предстоит или за неё уже получена оценка «отлично»
+     */
     private boolean canGetExcellentThesis() {
         for (PlannedAssessment assessment : curriculum.getAssessments()) {
             if (assessment.getControlType() == ControlType.THESIS) {
@@ -176,6 +241,11 @@ public class GradeBook {
         return false;
     }
 
+    /**
+     * Проверяет, может ли студент получить диплом с отличием с учётом текущих оценок.
+     *
+     * @return true, если выполнены условия получения красного диплома, иначе false
+     */
     public boolean canGetRedDiploma() {
         int totalGrades = 0;
         int excellentGrades = 0;
