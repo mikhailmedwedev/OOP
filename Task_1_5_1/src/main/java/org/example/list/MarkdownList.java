@@ -46,7 +46,14 @@ public class MarkdownList extends Element {
             }
 
             String indent = " ".repeat(prefix.length());
-            String content = items.get(i).toString();
+            Element item = items.get(i);
+            String content;
+
+            if (item instanceof Task) {
+                content = ((Task) item).toListItemString();
+            } else {
+                content = item.toString();
+            }
 
             result.append(prefix);
             result.append(content.replace("\n", "\n" + indent));
