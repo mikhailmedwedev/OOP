@@ -4,9 +4,17 @@ import org.example.Element;
 
 import java.util.Objects;
 
+/**
+ * Класс для создания цитат Markdown.
+ */
 public class Quote extends Element {
     private final String content;
 
+    /**
+     * Создаёт цитату.
+     *
+     * @param content содержимое цитаты
+     */
     public Quote(String content) {
         if (content == null) {
             throw new IllegalArgumentException("Содержимое не должно быть null");
@@ -15,15 +23,31 @@ public class Quote extends Element {
         this.content = content;
     }
 
+    /**
+     * Возвращает содержимое цитаты.
+     *
+     * @return содержимое цитаты
+     */
     public String getContent() {
         return content;
     }
 
+    /**
+     * Преобразует цитату в строку Markdown.
+     *
+     * @return строковое представление цитаты
+     */
     @Override
     public String toString() {
         return "> " + content.replace("\n", "\n> ");
     }
 
+    /**
+     * Проверяет равенство цитат.
+     *
+     * @param obj объект для сравнения
+     * @return true, если объекты равны
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -42,6 +66,11 @@ public class Quote extends Element {
         return content.equals(objQuote.content);
     }
 
+    /**
+     * Возвращает хеш-код цитаты.
+     *
+     * @return хеш-код цитаты
+     */
     @Override
     public int hashCode() {
         return Objects.hash(getClass(), content);

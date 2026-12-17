@@ -7,6 +7,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Класс для создания таблиц Markdown.
+ */
 public class Table extends Element {
     private final List<List<Element>> rows;
     private final List<Integer> alignments;
@@ -15,6 +18,12 @@ public class Table extends Element {
     public static final int ALIGN_CENTER = 0;
     public static final int ALIGN_RIGHT = 1;
 
+    /**
+     * Создаёт таблицу с заданными строками и выравниванием столбцов.
+     *
+     * @param rows строки таблицы
+     * @param alignments выравнивание каждого столбца
+     */
     public Table(List<List<Element>> rows, List<Integer> alignments) {
         if (rows == null) {
             throw new IllegalArgumentException("Строки не должны быть null");
@@ -67,14 +76,29 @@ public class Table extends Element {
         this.alignments = alignments;
     }
 
+    /**
+     * Возвращает строки таблицы.
+     *
+     * @return список строк таблицы
+     */
     public List<List<Element>> getRows() {
         return rows;
     }
 
+    /**
+     * Возвращает выравнивание столбцов.
+     *
+     * @return список значений выравнивания
+     */
     public List<Integer> getAlignments() {
         return alignments;
     }
 
+    /**
+     * Преобразует таблицу в строку Markdown.
+     *
+     * @return строковое представление таблицы
+     */
     @Override
     public String toString() {
         StringBuilder result = new StringBuilder();
@@ -113,6 +137,12 @@ public class Table extends Element {
         return result.toString();
     }
 
+    /**
+     * Проверяет равенство таблиц.
+     *
+     * @param obj объект для сравнения
+     * @return true, если объекты равны
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -132,16 +162,30 @@ public class Table extends Element {
                 && alignments.equals(objTable.alignments);
     }
 
+    /**
+     * Возвращает хеш-код таблицы.
+     *
+     * @return хеш-код таблицы
+     */
     @Override
     public int hashCode() {
         return Objects.hash(getClass(), rows, alignments);
     }
 
+    /**
+     * Билдер таблиц Markdown.
+     */
     public static class Builder {
         private List<List<Element>> rows = new ArrayList<>();
         private List<Integer> alignments = new ArrayList<>();
         private int rowLimit = Integer.MAX_VALUE;
 
+        /**
+         * Задаёт выравнивание столбцов.
+         *
+         * @param alignments значения выравнивания столбцов
+         * @return текущий построитель таблицы
+         */
         public Builder withAlignments(int... alignments) {
             this.alignments.clear();
 
@@ -152,6 +196,12 @@ public class Table extends Element {
             return this;
         }
 
+        /**
+         * Задаёт максимальное количество строк таблицы.
+         *
+         * @param rowLimit максимальное количество строк
+         * @return текущий построитель таблицы
+         */
         public Builder withRowLimit(int rowLimit) {
             if (rowLimit <= 0) {
                 throw new IllegalArgumentException("Лимит строк должен быть положительным");
@@ -162,6 +212,12 @@ public class Table extends Element {
             return this;
         }
 
+        /**
+         * Добавляет строку в таблицу.
+         *
+         * @param elements элементы ячеек строки
+         * @return текущий построитель таблицы
+         */
         public Builder addRow(Object... elements) {
             if (rows.size() >= rowLimit) {
                 throw new IllegalArgumentException("Превышен лимит строк");
@@ -186,6 +242,11 @@ public class Table extends Element {
             return this;
         }
 
+        /**
+         * Создаёт таблицу с заданными параметрами.
+         *
+         * @return созданная таблица
+         */
         public Table build() {
             return new Table(rows, alignments);
         }

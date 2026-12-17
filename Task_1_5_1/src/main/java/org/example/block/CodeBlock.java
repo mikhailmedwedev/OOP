@@ -4,10 +4,19 @@ import org.example.Element;
 
 import java.util.Objects;
 
+/**
+ * Класс для создания блоков кода Markdown.
+ */
 public class CodeBlock extends Element {
     private final String content;
     private final String language;
 
+    /**
+     * Создаёт блок кода с указанным языком программирования.
+     *
+     * @param content содержимое блока кода
+     * @param language язык программирования
+     */
     public CodeBlock(String content, String language) {
         if (content == null) {
             throw new IllegalArgumentException("Содержимое не должно быть null");
@@ -24,21 +33,41 @@ public class CodeBlock extends Element {
         this.language = language;
     }
 
+    /**
+     * Создаёт блок кода без указания языка программирования.
+     *
+     * @param content содержимое блока кода
+     */
     public CodeBlock(String content) {
         this(content, "");
     }
 
+    /**
+     * Возвращает содержимое блока кода.
+     *
+     * @return содержимое блока кода
+     */
     public String getContent() {
         return content;
     }
 
+    /**
+     * Возвращает язык программирования.
+     *
+     * @return язык программирования
+     */
     public String getLanguage() {
         return language;
     }
 
+    /**
+     * Преобразует блок кода в строку Markdown.
+     *
+     * @return строковое представление блока кода
+     */
     @Override
     public String toString() {
-        String border = getBorder();
+        String border = findBorder();
 
         String separator = "";
         if (!content.isEmpty() && !content.endsWith("\n")
@@ -50,7 +79,12 @@ public class CodeBlock extends Element {
                 + content + separator + border;
     }
 
-    private String getBorder() {
+    /**
+     * Определяет длину ограничителя блока кода.
+     *
+     * @return строка из обратных кавычек, используемая в качестве ограничителя
+     */
+    private String findBorder() {
         int maxCount = 0;
         int currentCount = 0;
 
@@ -66,6 +100,12 @@ public class CodeBlock extends Element {
         return "`".repeat(Math.max(3, maxCount + 1));
     }
 
+    /**
+     * Проверяет равенство блоков кода.
+     *
+     * @param obj объект для сравнения
+     * @return true, если объекты равны
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -85,6 +125,11 @@ public class CodeBlock extends Element {
                 && language.equals(objCodeBlock.language);
     }
 
+    /**
+     * Возвращает хеш-код блока кода.
+     *
+     * @return хеш-код блока кода
+     */
     @Override
     public int hashCode() {
         return Objects.hash(getClass(), content, language);

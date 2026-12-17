@@ -5,10 +5,19 @@ import org.example.Element;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Класс для создания упорядоченных и неупорядоченных Markdown-списков.
+ */
 public class MarkdownList extends Element {
     private final List<Element> items;
     private final boolean ordered;
 
+    /**
+     * Создаёт список из переданных элементов.
+     *
+     * @param items элементы списка
+     * @param ordered true для упорядоченного списка, false для неупорядоченного
+     */
     public MarkdownList(List<Element> items, boolean ordered) {
         if (items == null) {
             throw new IllegalArgumentException("Список не должен быть null");
@@ -23,14 +32,29 @@ public class MarkdownList extends Element {
         this.ordered = ordered;
     }
 
+    /**
+     * Возвращает элементы списка.
+     *
+     * @return элементы списка
+     */
     public List<Element> getItems() {
         return items;
     }
 
+    /**
+     * Проверяет, является ли список упорядоченным.
+     *
+     * @return true, если список упорядоченный
+     */
     public boolean isOrdered() {
         return ordered;
     }
 
+    /**
+     * Преобразует список в строку Markdown.
+     *
+     * @return строковое представление списка
+     */
     @Override
     public String toString() {
         StringBuilder result = new StringBuilder();
@@ -66,6 +90,12 @@ public class MarkdownList extends Element {
         return result.toString();
     }
 
+    /**
+     * Проверяет равенство списков.
+     *
+     * @param obj объект для сравнения
+     * @return true, если объекты равны
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -84,6 +114,11 @@ public class MarkdownList extends Element {
         return items.equals(objMarkdownList.items) && ordered == objMarkdownList.ordered;
     }
 
+    /**
+     * Возвращает хеш-код списка.
+     *
+     * @return хеш-код списка
+     */
     @Override
     public int hashCode() {
         return Objects.hash(getClass(), items, ordered);
