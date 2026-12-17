@@ -1,11 +1,11 @@
 package org.example.block;
 
-import org.example.Element;
-import org.example.text.Text;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+
+import org.example.Element;
+import org.example.text.Text;
 
 /**
  * Класс для создания таблиц Markdown.
@@ -49,7 +49,8 @@ public class Table extends Element {
             }
 
             if (row.size() != columnCount) {
-                throw new IllegalArgumentException("Строки должны иметь одинаковое количество столбцов");
+                throw new IllegalArgumentException(
+                        "Строки должны иметь одинаковое количество столбцов");
             }
 
             for (Element element : row) {

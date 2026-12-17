@@ -1,8 +1,8 @@
 package org.example.text;
 
-import org.example.Element;
-
 import java.util.Objects;
+
+import org.example.Element;
 
 /**
  * Класс обычного текста с поддержкой форматирования Markdown.

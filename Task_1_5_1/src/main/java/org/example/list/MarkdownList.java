@@ -1,9 +1,9 @@
 package org.example.list;
 
-import org.example.Element;
-
 import java.util.List;
 import java.util.Objects;
+
+import org.example.Element;
 
 /**
  * Класс для создания упорядоченных и неупорядоченных Markdown-списков.

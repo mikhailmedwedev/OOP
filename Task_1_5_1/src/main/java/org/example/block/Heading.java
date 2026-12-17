@@ -1,8 +1,8 @@
 package org.example.block;
 
-import org.example.Element;
-
 import java.util.Objects;
+
+import org.example.Element;
 
 /**
  * Класс для создания заголовков Markdown.

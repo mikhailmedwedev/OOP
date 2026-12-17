@@ -1,8 +1,8 @@
 package org.example.inline;
 
-import org.example.Element;
-
 import java.util.Objects;
+
+import org.example.Element;
 
 /**
  * Класс для создания ссылок Markdown.
