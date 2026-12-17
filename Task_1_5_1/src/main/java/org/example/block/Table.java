@@ -72,8 +72,8 @@ public class Table extends Element {
             }
         }
 
-        this.rows = rows;
-        this.alignments = alignments;
+        this.rows = rows.stream().map(List::copyOf).toList();
+        this.alignments = List.copyOf(alignments);
     }
 
     /**
